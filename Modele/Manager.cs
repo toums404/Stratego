@@ -17,6 +17,7 @@ namespace Stratego_TT_25_26.Modele
         public EtatJeu EtatActuel { get; private set; }
         public Equipe Vainqueur { get; private set; }
         public List<Piece> PiecesEnAttente { get; private set; } = new List<Piece>();
+        public string DernierRapportCombatRecu { get; private set; } = "";
 
 
         public Manager()
@@ -264,11 +265,41 @@ namespace Stratego_TT_25_26.Modele
                 casesDisponibles.RemoveAt(indexAleatoire);//retire la case choisie de la liste des cases disponibles 
             }
         }
-        public void SauvegarderPartie(string cheminFichier)
+        public int ObtenirPiecesCapturees(Equipe parEquipe)
         {
-            DonneesSauvegarde data = new DonneesSauvegarde();
-            data.JoueurCourant = this.JoueurCourant;
-            data.EtatActuel = this.EtatActuel;
+            Equipe adversaire = (parEquipe == Equipe.Rouge) ? Equipe.Bleu : Equipe.Rouge;
+            int piecesAdversesRestantes = 0;
+
+            for (int y = 0; y < Plateau.TAILLE; y++)
+            {
+                for (int x = 0; x < Plateau.TAILLE; x++)
+                {
+                    Piece p = LePlateau.ObtenirPiece(x, y);
+                    if (p != null && p.EquipePiece == adversaire)
+                    {
+                        piecesAdversesRestantes++;
+                    }
+                }
+            }
+            return 16 - piecesAdversesRestantes;
+        }
+        public string ExporterVersJson(bool indente = false, string rapportCombat = "")
+        {
+            DonneesSauvegarde data = new DonneesSauvegarde
+            {
+                JoueurCourant = this.JoueurCourant,
+                EtatActuel = this.EtatActuel,
+                Vainqueur = this.Vainqueur,
+                DernierRapportCombat = rapportCombat
+            };
+
+            if (this.EtatActuel == EtatJeu.Placement)
+            {
+                foreach (Piece p in this.PiecesEnAttente)
+                {
+                    data.GradesEnAttente.Add(p.GradePiece);
+                }
+            }
 
             for (int y = 0; y < Plateau.TAILLE; y++)
             {
@@ -288,27 +319,55 @@ namespace Stratego_TT_25_26.Modele
                     }
                 }
             }
-            string json = JsonSerializer.Serialize(data, new JsonSerializerOptions { WriteIndented = true });
+
+            return JsonSerializer.Serialize(data, new JsonSerializerOptions { WriteIndented = indente });
+        }
+        public void ImporterDepuisJson(string json)
+        {
+            DonneesSauvegarde data = JsonSerializer.Deserialize<DonneesSauvegarde>(json);
+            if (data == null) return;
+
+            this.JoueurCourant = data.JoueurCourant;
+            this.EtatActuel = data.EtatActuel;
+            this.Vainqueur = data.Vainqueur;
+            this.DernierRapportCombatRecu = data.DernierRapportCombat ?? "";
+            this.LePlateau = new Plateau();
+
+            foreach (PieceSauvegarde ps in data.PiecesSurPlateau)
+            {
+                Piece p = new Piece(ps.GradePiece, ps.EquipePiece)
+                {
+                    EstDecouverte = ps.EstDecouverte
+                };
+                LePlateau.PlacerPiece(ps.X, ps.Y, p);
+            }
+
+            this.PiecesEnAttente.Clear();
+            if (this.EtatActuel == EtatJeu.Placement)
+            {
+                if (data.GradesEnAttente != null && data.GradesEnAttente.Count > 0)
+                {
+                    foreach (Grade g in data.GradesEnAttente)
+                    {
+                        this.PiecesEnAttente.Add(new Piece(g, this.JoueurCourant));
+                    }
+                }
+                else
+                {
+                    RemplirPiecesEnAttente(this.JoueurCourant);
+                }
+            }
+        }
+        public void SauvegarderPartie(string cheminFichier)
+        {
+            string json = ExporterVersJson(indente: true);
             File.WriteAllText(cheminFichier, json);
         }
         public void ChargerPartie(string cheminFichier)
         {
             if (!File.Exists(cheminFichier)) return;
-
             string json = File.ReadAllText(cheminFichier);
-            DonneesSauvegarde data = JsonSerializer.Deserialize<DonneesSauvegarde>(json);
-
-            this.JoueurCourant = data.JoueurCourant;
-            this.EtatActuel = data.EtatActuel;
-            this.Vainqueur = Equipe.Aucune;
-            this.LePlateau = new Plateau();
-
-            foreach (PieceSauvegarde ps in data.PiecesSurPlateau)
-            {
-                Piece p = new Piece(ps.GradePiece, ps.EquipePiece);
-                p.EstDecouverte = ps.EstDecouverte;
-                LePlateau.PlacerPiece(ps.X, ps.Y, p);
-            }
+            ImporterDepuisJson(json);
         }
     }
 }

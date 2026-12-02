@@ -52,7 +52,7 @@
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
-            this.tableLayoutPanel1.Location = new System.Drawing.Point(167, 105);
+            this.tableLayoutPanel1.Location = new System.Drawing.Point(167, 58);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 6;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 16.66667F));
@@ -68,7 +68,7 @@
             // 
             this.labelTour.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.labelTour.BackColor = System.Drawing.Color.Transparent;
-            this.labelTour.Font = new System.Drawing.Font("Doctor Glitch", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelTour.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.labelTour.Location = new System.Drawing.Point(312, 9);
             this.labelTour.Name = "labelTour";
             this.labelTour.Size = new System.Drawing.Size(514, 93);
@@ -86,7 +86,7 @@
             this.panelTransition.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panelTransition.Location = new System.Drawing.Point(0, 0);
             this.panelTransition.Name = "panelTransition";
-            this.panelTransition.Size = new System.Drawing.Size(1280, 1144);
+            this.panelTransition.Size = new System.Drawing.Size(1280, 1050);
             this.panelTransition.TabIndex = 2;
             this.panelTransition.Visible = false;
             // 
@@ -97,9 +97,9 @@
             this.boutonPret.BackColor = System.Drawing.Color.DarkSlateGray;
             this.boutonPret.FlatAppearance.BorderColor = System.Drawing.Color.Gold;
             this.boutonPret.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.boutonPret.Font = new System.Drawing.Font("Orbitron", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.boutonPret.Font = new System.Drawing.Font("Microsoft Sans Serif", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.boutonPret.ForeColor = System.Drawing.Color.Gold;
-            this.boutonPret.Location = new System.Drawing.Point(457, 798);
+            this.boutonPret.Location = new System.Drawing.Point(457, 751);
             this.boutonPret.Name = "boutonPret";
             this.boutonPret.Size = new System.Drawing.Size(369, 145);
             this.boutonPret.TabIndex = 1;
@@ -111,8 +111,8 @@
             // 
             this.labelTransition.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.labelTransition.BackColor = System.Drawing.Color.Transparent;
-            this.labelTransition.Font = new System.Drawing.Font("Blacklisted", 26F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.labelTransition.Location = new System.Drawing.Point(340, 197);
+            this.labelTransition.Font = new System.Drawing.Font("Microsoft Sans Serif", 26F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.labelTransition.Location = new System.Drawing.Point(340, 150);
             this.labelTransition.Name = "labelTransition";
             this.labelTransition.Size = new System.Drawing.Size(597, 150);
             this.labelTransition.TabIndex = 0;
@@ -125,9 +125,9 @@
             this.btnRecommencer.BackColor = System.Drawing.SystemColors.ControlDark;
             this.btnRecommencer.FlatAppearance.BorderColor = System.Drawing.Color.Gold;
             this.btnRecommencer.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRecommencer.Font = new System.Drawing.Font("Orbitron", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnRecommencer.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnRecommencer.ForeColor = System.Drawing.Color.Gold;
-            this.btnRecommencer.Location = new System.Drawing.Point(167, 932);
+            this.btnRecommencer.Location = new System.Drawing.Point(167, 838);
             this.btnRecommencer.Name = "btnRecommencer";
             this.btnRecommencer.Size = new System.Drawing.Size(316, 77);
             this.btnRecommencer.TabIndex = 3;
@@ -141,9 +141,9 @@
             this.btnSauvegarder.BackColor = System.Drawing.SystemColors.ControlDark;
             this.btnSauvegarder.FlatAppearance.BorderColor = System.Drawing.Color.Gold;
             this.btnSauvegarder.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSauvegarder.Font = new System.Drawing.Font("Orbitron", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSauvegarder.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSauvegarder.ForeColor = System.Drawing.Color.Gold;
-            this.btnSauvegarder.Location = new System.Drawing.Point(651, 932);
+            this.btnSauvegarder.Location = new System.Drawing.Point(651, 838);
             this.btnSauvegarder.Name = "btnSauvegarder";
             this.btnSauvegarder.Size = new System.Drawing.Size(316, 77);
             this.btnSauvegarder.TabIndex = 4;
@@ -158,7 +158,7 @@
             this.listBoxPieces.ForeColor = System.Drawing.SystemColors.Window;
             this.listBoxPieces.FormattingEnabled = true;
             this.listBoxPieces.ItemHeight = 20;
-            this.listBoxPieces.Location = new System.Drawing.Point(973, 105);
+            this.listBoxPieces.Location = new System.Drawing.Point(973, 58);
             this.listBoxPieces.Name = "listBoxPieces";
             this.listBoxPieces.Size = new System.Drawing.Size(273, 804);
             this.listBoxPieces.TabIndex = 5;
@@ -170,7 +170,7 @@
             this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.LightGray;
-            this.label1.Location = new System.Drawing.Point(12, 105);
+            this.label1.Location = new System.Drawing.Point(12, 58);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(314, 756);
             this.label1.TabIndex = 6;
@@ -183,7 +183,7 @@
             this.BackColor = System.Drawing.SystemColors.ControlDarkDark;
             this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(1280, 1144);
+            this.ClientSize = new System.Drawing.Size(1280, 1050);
             this.Controls.Add(this.panelTransition);
             this.Controls.Add(this.listBoxPieces);
             this.Controls.Add(this.labelTour);

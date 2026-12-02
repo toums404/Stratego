@@ -82,6 +82,7 @@
     <Compile Include="Modele\Plateau.cs" />
     <Compile Include="Modele\Regle.cs" />
     <Compile Include="Modele\Sauvegarde.cs" />
+    <Compile Include="Reseau\GestionnaireReseau.cs" />
     <Compile Include="Vue\FenetreAccueil.cs">
       <SubType>Form</SubType>
     </Compile>

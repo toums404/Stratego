@@ -22,3 +22,4 @@ public enum EtatJeu
     EnJeu,
     Termine
 }
+//permet de vérouiller les valeurs dispo pour les équipes, les grades et les états du jeu, ce qui facilite la gestion du code et évite les erreurs de saisie.
